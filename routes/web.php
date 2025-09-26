@@ -80,6 +80,19 @@ Route::group([
     Route::get('lang/{lang}', [LanguageController::class, 'switchLang'])->name('lang.switch');
 
     Route::get('credits', [CreditsController::class, 'index'])->name('credits');
+
+    // Custom pages routes
+    Route::get('about', function () {
+        return view('public.about');
+    })->name('about');
+
+    Route::get('contact', function () {
+        return view('public.contact');
+    })->name('contact');
+
+    Route::get('partners', function () {
+        return view('public.partners');
+    })->name('partners');
 });
 
 Route::group([

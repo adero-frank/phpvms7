@@ -1,4 +1,4 @@
-@extends('app')
+@extends('layouts.seven.public_app')
 @section('title', __('common.dashboard'))
 
 @section('content')

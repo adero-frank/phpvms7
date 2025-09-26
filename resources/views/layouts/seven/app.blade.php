@@ -42,8 +42,205 @@
     {{-- End of the required stuff in the head block --}}
 
     <style>
-        .nav-link:hover {
-            color: orange !important;
+        /* Public site navigation styling */
+        .public-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 86, 179, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .public-nav .navbar-brand img {
+            height: 50px;
+            max-height: 50px;
+        }
+        
+        .public-nav .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .public-nav .nav-link:hover {
+            color: #00A651 !important;
+            transform: translateY(-2px);
+        }
+        
+        .public-nav .btn-outline-light {
+            border-color: #00A651;
+            color: #00A651;
+        }
+        
+        .public-nav .btn-outline-light:hover {
+            background-color: #00A651;
+            border-color: #00A651;
+            color: #ffffff;
+        }
+        
+        body {
+            padding-top: 76px; /* Account for fixed navbar */
+        }
+        
+        /* Professional Footer Styling */
+        .footer {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            color: #ffffff;
+            padding: 4rem 0 0 0;
+            border-top: 1px solid rgba(0, 166, 81, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h4 {
+            color: #00a651;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-logo h3 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .footer-logo p {
+            color: #b0b0b0;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 166, 81, 0.2);
+            border: 1px solid rgba(0, 166, 81, 0.4);
+            border-radius: 50%;
+            color: #00a651;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            background: #00a651;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 166, 81, 0.3);
+        }
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover {
+            color: #00a651;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #b0b0b0;
+            font-size: 0.95rem;
+        }
+        .contact-item i {
+            color: #00a651;
+            width: 16px;
+        }
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        .footer-bottom p {
+            color: #b0b0b0;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-bottom-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        .footer-bottom-links a:hover {
+            color: #00a651;
+        }
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            .footer-section:first-child {
+                grid-column: span 2;
+            }
+        }
+        @media (max-width: 768px) {
+            .footer {
+                padding: 3rem 0 0 0;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-section:first-child {
+                grid-column: span 1;
+            }
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .footer-bottom-links {
+                justify-content: center;
+            }
         }
 
         :root {
@@ -70,7 +267,7 @@
 <body>
     <!-- Navbar -->
     <div class="wrapper d-flex flex-column min-vh-100">
-        @include('nav')
+        @include('layouts.seven.public_nav')
         <div class="body container flex-grow-1 pt-4">
             {{-- These should go where you want your content to show up --}}
             @include('flash.message')
@@ -78,19 +275,7 @@
             {{-- End the above block --}}
 
         </div>
-        <footer class="py-3 mt-4 border-top">
-            <div class="container d-flex flex-wrap justify-content-between align-items-center">
-
-                <div class="col-md-4 d-flex align-items-center">
-                    <span class="mb-3 mb-md-0 text-body-secondary">Copyright {{ date('Y') }}
-                        {{ config('app.name') }}</span>
-                </div>
-                <div class="col-md-4 d-flex align-items-center justify-content-end">
-                    <span class="mb-3 mb-md-0 text-body-secondary text-end">Powered by <a href="https://www.phpvms.net"
-                            target="_blank">phpVMS</a></span>
-                </div>
-            </div>
-        </footer>
+        @include('layouts.seven.footer')
     </div>
 
     {{-- External Redirects Modal --}}

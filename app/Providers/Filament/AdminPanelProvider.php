@@ -95,7 +95,7 @@ class AdminPanelProvider extends PanelProvider
             ->bootUsing(function () {
                 activity()->enableLogging();
             })
-            ->brandName('phpVMS')
+            ->brandName('Air Jamaica Virtual')
             ->favicon(public_asset('assets/img/favicon.png'))
             ->unsavedChangesAlerts()
             ->spa(hasPrefetching: config('phpvms.use_prefetching_in_admin', false))

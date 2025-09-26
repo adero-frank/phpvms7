@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Flights;
 
+use App\Filament\Clusters\Admin\AdminCluster;
 use App\Filament\RelationManagers\FaresRelationManager;
 use App\Filament\Resources\Flights\Pages\CreateFlight;
 use App\Filament\Resources\Flights\Pages\EditFlight;

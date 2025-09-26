@@ -1,4 +1,4 @@
-@extends('app')
+@extends('layouts.seven.auth.auth_layout')
 @section('title', __('auth.forgotpassword'))
 
 <!-- Main Content -->

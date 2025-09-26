@@ -28,6 +28,10 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        Gate::before(function ($user, $ability) {
+            return $user->hasRole('super_admin') ? true : null;
+        });
+
         Gate::define('access_admin', function (?User $user): Response {
             return $user?->hasAdminAccess()
                 ? Response::allow()

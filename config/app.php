@@ -37,7 +37,15 @@ return [
         Laracasts\Flash\FlashServiceProvider::class,
         Prettus\Repository\Providers\RepositoryServiceProvider::class,
         Igaster\LaravelTheme\themeServiceProvider::class,
-        // Nwidart\Modules\LaravelModulesServiceProvider::class,
+
+        /*
+         * Laravel Modules Service Provider...
+         */
+        Nwidart\Modules\LaravelModulesServiceProvider::class,
+
+        /*
+         * Application Service Providers...
+         */
         SocialiteProviders\Manager\ServiceProvider::class,
 
         /*

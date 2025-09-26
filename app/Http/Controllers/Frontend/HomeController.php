@@ -34,7 +34,7 @@ class HomeController extends Controller
             return redirect('system/install');
         }
 
-        return view('home', [
+        return view('public.home', [
             'users' => $users,
         ]);
     }
